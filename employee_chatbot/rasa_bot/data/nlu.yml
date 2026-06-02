@@ -1,0 +1,293 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - good morning
+    - good afternoon
+    - good evening
+    - howdy
+    - hey there
+    - hi there
+    - namaste
+    - what's up
+    - hiya
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+    - cya
+    - take care
+    - see ya
+    - good night
+    - later
+    - I'm logging off
+    - exit
+
+- intent: thanks
+  examples: |
+    - thanks
+    - thank you
+    - thx
+    - ty
+    - much appreciated
+    - cheers
+    - great help
+    - that helped
+    - thank you so much
+    - wonderful, thanks
+
+- intent: leave_balance
+  examples: |
+    - what is my leave balance
+    - how many leaves do I have
+    - check my leave balance
+    - remaining leaves
+    - how many days of leave left
+    - show my leaves
+    - leave status
+    - my available leaves
+    - how many sick leaves do I have
+    - check casual leave balance
+
+- intent: apply_leave
+  examples: |
+    - I want to apply for leave
+    - apply for leave
+    - request leave
+    - take a day off
+    - I need [sick leave](leave_type)
+    - apply [casual leave](leave_type)
+    - book [earned leave](leave_type)
+    - I want to take [compensatory off](leave_type)
+    - apply for leave from [January 10](date) to [January 12](date)
+    - I need to take leave next [Friday](date)
+    - request [sick leave](leave_type) for tomorrow
+
+- intent: leave_history
+  examples: |
+    - show my leave history
+    - past leave applications
+    - leave records
+    - previous leaves
+    - show all my leaves
+    - leave application history
+    - list my leaves
+
+- intent: raise_ticket
+  examples: |
+    - raise an IT ticket
+    - I have a technical issue
+    - create a support ticket
+    - report IT problem
+    - my VPN is not working
+    - laptop issue
+    - email problem
+    - need IT help
+    - raise a ticket for network issue
+    - I cannot access GitHub
+    - printer not working
+    - new ticket please
+
+- intent: ticket_status
+  examples: |
+    - what is the status of my ticket
+    - check my ticket
+    - ticket [TK-2025-001](ticket_id) status
+    - update on my IT ticket
+    - is my ticket resolved
+    - my open tickets
+    - show all tickets
+    - ticket status
+
+- intent: faq
+  examples: |
+    - what is the notice period
+    - tell me about the leave policy
+    - what are the working hours
+    - WFH policy
+    - work from home rules
+    - holiday list
+    - insurance benefits
+    - health insurance
+    - salary credit date
+    - payslip
+    - probation period
+    - earned leave policy
+    - casual leave rules
+    - sick leave policy
+    - what are the HR policies
+    - code of conduct
+
+- intent: announcements
+  examples: |
+    - what are the latest announcements
+    - any news
+    - company updates
+    - HR announcements
+    - recent notices
+    - what is new
+    - show announcements
+    - any updates
+    - circulars
+
+- intent: onboarding
+  examples: |
+    - I am a new joiner
+    - help me with onboarding
+    - how do I get started
+    - first day setup
+    - new employee checklist
+    - onboarding guide
+    - what should I do as a new employee
+    - new joiner checklist
+
+- intent: feedback
+  examples: |
+    - I want to give anonymous feedback
+    - submit feedback
+    - anonymous feedback
+    - give feedback about management
+    - suggestion box
+    - I want to share a concern
+    - report a cultural issue
+    - feedback on work environment
+    - anonymous complaint
+
+- intent: quiz
+  examples: |
+    - I want to take a quiz
+    - policy quiz
+    - knowledge test
+    - test my knowledge
+    - code of conduct quiz
+    - HR policy quiz
+    - take assessment
+    - quiz time
+
+- intent: morning_briefing
+  examples: |
+    - morning briefing
+    - what is my daily update
+    - show me today's briefing
+    - daily digest
+    - what's happening today
+    - my day at a glance
+    - today's summary
+    - give me my briefing
+
+- intent: mood_check
+  examples: |
+    - how are you
+    - how are you doing
+    - are you okay
+    - how is it going
+    - how are you feeling
+    - are you a bot
+
+- intent: xp_points
+  examples: |
+    - what are my XP points
+    - my gamification status
+    - my badge
+    - streak
+    - leaderboard
+    - my points
+    - how much xp do I have
+    - level up
+    - my rank
+
+- intent: help
+  examples: |
+    - help
+    - what can you do
+    - show me options
+    - commands
+    - features
+    - menu
+    - what do you know
+    - how can you help me
+    - list features
+
+- intent: chitchat
+  examples: |
+    - what is HCL
+    - tell me about HCLTech
+    - who are you
+    - what is your name
+    - are you human
+    - are you AI
+    - what do you do
+    - about you
+
+- intent: out_of_scope
+  examples: |
+    - what is the weather today
+    - play music
+    - tell me a joke
+    - what is bitcoin price
+    - cricket score
+
+- intent: meeting_schedule
+  examples: |
+    - show my meetings
+    - what meetings do I have today
+    - upcoming meetings
+    - my calendar
+    - today's meetings
+    - meeting schedule
+    - do I have any standup today
+    - show upcoming meetings
+    - schedule a meeting
+    - what calls do I have
+    - join meeting
+    - any sync today
+
+- intent: project_status
+  examples: |
+    - what projects am I on
+    - show my project status
+    - project update
+    - current project progress
+    - what is the project status
+    - show all projects
+    - sprint status
+    - project health
+    - my active projects
+    - project progress report
+
+- intent: attendance_status
+  examples: |
+    - check my attendance
+    - attendance status
+    - mark my attendance
+    - check in
+    - check out
+    - did I check in today
+    - attendance report
+    - how many hours have I worked
+    - show attendance history
+    - am I present today
+    - wfh today
+    - work from home attendance
+    - monthly attendance
+
+- intent: create_meeting
+  examples: |
+    - schedule a meeting
+    - create a meeting
+    - book a meeting
+    - new meeting
+    - set up a meeting
+    - arrange a meeting
+    - I want to schedule a meeting
+    - create new meeting
+    - plan a meeting
+    - can you schedule a meeting for me
+    - schedule team meeting
+    - book a call

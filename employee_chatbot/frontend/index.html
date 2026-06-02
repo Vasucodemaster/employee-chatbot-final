@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HCLTech Assist — Employee Portal</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — HCLTech Brand
+═══════════════════════════════════════════ */
+:root {
+  --blue:        #005BAA;
+  --blue-dark:   #003D73;
+  --blue-mid:    #1A6FC5;
+  --blue-light:  #E8F2FB;
+  --green:       #00A850;
+  --green-light: #E8F5EC;
+  --bg:          #EEF4FB;
+  --sidebar-bg:  #0C1F38;
+  --white:       #FFFFFF;
+  --text:        #0D1B2A;
+  --muted:       #5B7185;
+  --border:      #D8E4F0;
+  --shadow:      0 2px 14px rgba(0,91,170,0.10);
+  --shadow-lg:   0 8px 36px rgba(0,91,170,0.16);
+  --r:           14px;
+  --r-sm:        9px;
+  --r-pill:      999px;
+  --font:        'DM Sans', sans-serif;
+  --mono:        'JetBrains Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;}
+button{cursor:pointer;border:none;font-family:var(--font);}
+input,select,textarea{font-family:var(--font);}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:rgba(0,91,170,0.2);border-radius:10px;}
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════ */
+#app{display:grid;grid-template-columns:270px 1fr;height:100vh;overflow:hidden;}
+
+/* ═══════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════ */
+#sidebar{background:var(--sidebar-bg);display:flex;flex-direction:column;overflow:hidden;position:relative;}
+#sidebar::before{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(to top,rgba(0,168,80,0.06),transparent);pointer-events:none;}
+
+.sidebar-top{padding:20px 16px 14px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.brand-logo{background:linear-gradient(135deg,var(--blue),#1A6FC5);width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.brand-text{color:#fff;}
+.brand-name{font-size:1.1rem;font-weight:800;letter-spacing:-0.02em;line-height:1;}
+.brand-name span{color:#4ADE80;}
+.brand-sub{font-size:0.68rem;color:rgba(255,255,255,0.45);margin-top:2px;}
+
+/* Profile card */
+.profile-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:14px;margin-bottom:4px;}
+.profile-row{display:flex;align-items:center;gap:11px;margin-bottom:12px;}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--green),#4ADE80);display:flex;align-items:center;justify-content:center;font-size:0.9rem;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:0.02em;}
+.profile-info{flex:1;min-width:0;}
+.profile-name{font-size:0.88rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.profile-role{font-size:0.7rem;color:rgba(255,255,255,0.5);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.profile-id{font-size:0.65rem;color:rgba(255,255,255,0.35);font-family:var(--mono);}
+
+.xp-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.xp-val{font-size:0.75rem;color:rgba(255,255,255,0.7);}
+.xp-badge{font-size:0.68rem;background:rgba(74,222,128,0.15);color:#4ADE80;padding:2px 8px;border-radius:999px;font-weight:600;}
+.xp-bar{height:5px;background:rgba(255,255,255,0.1);border-radius:999px;overflow:hidden;}
+.xp-fill{height:100%;background:linear-gradient(90deg,#00A850,#4ADE80);border-radius:999px;transition:width 0.6s ease;}
+
+/* Navigation */
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 10px;}
+.nav-section-label{font-size:0.62rem;font-weight:700;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;padding:0 8px;margin:14px 0 6px;}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:9px;background:transparent;color:rgba(255,255,255,0.65);font-size:0.83rem;font-weight:500;transition:all 0.18s;text-align:left;margin-bottom:2px;}
+.nav-btn:hover{background:rgba(255,255,255,0.08);color:#fff;}
+.nav-btn.active{background:rgba(0,91,170,0.35);color:#fff;font-weight:600;}
+.nav-btn .nav-icon{font-size:16px;width:22px;flex-shrink:0;}
+.nav-badge{margin-left:auto;background:var(--green);color:#fff;font-size:0.6rem;font-weight:700;padding:2px 6px;border-radius:999px;min-width:18px;text-align:center;}
+
+.sidebar-bottom{padding:12px 10px;border-top:1px solid rgba(255,255,255,0.06);}
+.logout-btn{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:9px;background:rgba(239,68,68,0.1);color:rgba(255,120,120,0.85);font-size:0.83rem;font-weight:500;transition:all 0.18s;}
+.logout-btn:hover{background:rgba(239,68,68,0.2);color:#FCA5A5;}
+
+/* ═══════════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════════ */
+#main{display:flex;flex-direction:column;overflow:hidden;background:var(--bg);}
+
+/* Header */
+#header{background:var(--white);border-bottom:1px solid var(--border);padding:0 22px;height:58px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 1px 0 rgba(0,91,170,0.06);}
+.header-title{display:flex;align-items:center;gap:10px;}
+.bot-status{display:flex;align-items:center;gap:6px;}
+.online-dot{width:8px;height:8px;background:#22C55E;border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 2px rgba(34,197,94,0.25);}50%{box-shadow:0 0 0 5px rgba(34,197,94,0.08);}}
+.header-bot-name{font-size:0.9rem;font-weight:700;color:var(--text);}
+.header-bot-sub{font-size:0.72rem;color:var(--muted);}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.header-chip{display:flex;align-items:center;gap:5px;background:var(--blue-light);color:var(--blue);padding:5px 11px;border-radius:999px;font-size:0.76rem;font-weight:600;cursor:pointer;transition:all 0.18s;border:none;}
+.header-chip:hover{background:var(--blue);color:#fff;}
+
+/* Page area */
+#page{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+
+/* Tab bar */
+#tab-bar{display:flex;gap:2px;padding:10px 22px 0;background:var(--white);border-bottom:1px solid var(--border);}
+.tab{padding:8px 16px;border-radius:9px 9px 0 0;font-size:0.8rem;font-weight:600;color:var(--muted);background:transparent;cursor:pointer;border:none;border-bottom:2px solid transparent;transition:all 0.18s;}
+.tab:hover{color:var(--blue);background:var(--blue-light);}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue);background:var(--blue-light);}
+
+/* ═══════════════════════════════════════════
+   CHAT PAGE
+═══════════════════════════════════════════ */
+#chat-page{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+#chat-messages{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:14px;}
+
+/* Messages */
+.msg-wrap{display:flex;align-items:flex-end;gap:8px;animation:fadeUp 0.28s ease;}
+.msg-wrap.user{flex-direction:row-reverse;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:translateY(0);}}
+.msg-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#1A6FC5);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,91,170,0.25);}
+.bubble{max-width:68%;padding:11px 15px;border-radius:18px;font-size:0.875rem;line-height:1.6;position:relative;word-break:break-word;}
+.bubble.user{background:linear-gradient(135deg,var(--blue),var(--blue-mid));color:#fff;border-bottom-right-radius:4px;box-shadow:0 3px 12px rgba(0,91,170,0.28);}
+.bubble.bot{background:var(--white);color:var(--text);border-bottom-left-radius:4px;border:1px solid var(--border);box-shadow:var(--shadow);}
+.bubble b{font-weight:700;}
+.msg-time{font-size:0.62rem;color:var(--muted);margin-top:4px;text-align:right;}
+.msg-time.bot-time{text-align:left;margin-left:38px;}
+
+/* Bot response content */
+.bot-content{margin-top:8px;}
+
+/* Stat pills */
+.pills-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;font-size:0.78rem;font-weight:600;}
+.pill.green{background:#E8F5EC;color:#1A6B35;}
+.pill.blue{background:var(--blue-light);color:var(--blue-dark);}
+.pill.orange{background:#FFF4E8;color:#A84500;}
+.pill.red{background:#FEE8E8;color:#C0392B;}
+.pill.purple{background:#F0E8FF;color:#6B1FA8;}
+
+/* Tables */
+.hcl-table{width:100%;border-collapse:collapse;font-size:0.8rem;margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+.hcl-table th{background:var(--blue);color:#fff;padding:8px 12px;text-align:left;font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;}
+.hcl-table td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text);}
+.hcl-table tr:last-child td{border-bottom:none;}
+.hcl-table tr:nth-child(even) td{background:#F7FAFD;}
+.status-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:0.7rem;font-weight:700;}
+.status-badge.open,.status-badge.pending{background:#FFF4E8;color:#A84500;}
+.status-badge.inprogress,.status-badge.in-progress,.status-badge.in\ progress{background:var(--blue-light);color:var(--blue);}
+.status-badge.resolved,.status-badge.approved,.status-badge.present{background:#E8F5EC;color:#1A6B35;}
+.status-badge.rejected,.status-badge.absent{background:#FEE8E8;color:#C0392B;}
+.status-badge.wfh{background:#F3E8FF;color:#6B1FA8;}
+.status-badge.scheduled{background:var(--blue-light);color:var(--blue);}
+.status-badge.high{background:#FEE8E8;color:#C0392B;}
+.status-badge.medium{background:#FFF4E8;color:#A84500;}
+.status-badge.low{background:#E8F5EC;color:#1A6B35;}
+.status-badge.active{background:#E8F5EC;color:#1A6B35;}
+.status-badge.completed{background:#F3E8FF;color:#6B1FA8;}
+.status-badge.on\ hold,.status-badge.on-hold{background:#FFF4E8;color:#A84500;}
+
+/* Announcement cards */
+.ann-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+.ann-card{background:var(--white);border-radius:10px;padding:11px 14px;border-left:3px solid var(--blue);box-shadow:var(--shadow);}
+.ann-card.high{border-left-color:#E74C3C;}
+.ann-card.low{border-left-color:var(--green);}
+.ann-title{font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.ann-body{font-size:0.78rem;color:var(--muted);line-height:1.55;}
+
+/* Onboarding */
+.step-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.step-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.step-row:last-child{border-bottom:none;}
+.step-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;flex-shrink:0;}
+.step-num.done{background:#E8F5EC;color:#1A6B35;}
+.step-num.todo{background:var(--blue-light);color:var(--blue);}
+.step-title{font-size:0.83rem;font-weight:600;color:var(--text);}
+.step-title.done-txt{text-decoration:line-through;color:var(--muted);}
+.step-desc{font-size:0.75rem;color:var(--muted);margin-top:2px;}
+
+/* Briefing */
+.briefing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;}
+.briefing-cell{background:var(--blue-light);border-radius:10px;padding:10px;text-align:center;}
+.briefing-val{font-size:1.3rem;font-weight:800;color:var(--blue-dark);}
+.briefing-lbl{font-size:0.68rem;color:var(--muted);margin-top:2px;}
+.ann-briefing{background:var(--blue-light);border-radius:8px;padding:8px 12px;margin:6px 0;}
+.ann-briefing li{font-size:0.78rem;color:var(--blue-dark);margin:3px 0;}
+.quote-box{background:linear-gradient(135deg,var(--blue-dark),var(--blue));color:#fff;border-radius:10px;padding:12px 14px;font-style:italic;font-size:0.8rem;margin-top:8px;line-height:1.65;}
+.meeting-today-row{display:flex;align-items:center;gap:6px;background:#F7FAFD;border-radius:8px;padding:7px 10px;margin:4px 0;font-size:0.78rem;}
+
+/* XP card */
+.xp-card{background:var(--white);border-radius:12px;padding:14px;border:1px solid var(--border);margin-top:8px;}
+.xp-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.xp-num{font-size:1.1rem;font-weight:800;color:var(--text);}
+.xp-badge-lg{padding:4px 12px;border-radius:999px;font-size:0.75rem;font-weight:700;}
+.xp-badge-lg.champion{background:#FFFACD;color:#9A7B00;}
+.xp-badge-lg.regular{background:var(--blue-light);color:var(--blue);}
+.xp-badge-lg.newcomer{background:var(--green-light);color:#1A6B35;}
+.xp-bar-outer{background:var(--border);height:6px;border-radius:999px;margin:6px 0;}
+.xp-bar-inner{height:100%;background:linear-gradient(90deg,var(--green),#4ADE80);border-radius:999px;}
+.xp-streak{font-size:0.8rem;color:var(--muted);margin:6px 0;}
+.lb-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);}
+.lb-row:last-child{border-bottom:none;}
+.lb-medal{font-size:1rem;width:24px;text-align:center;}
+.lb-name{flex:1;font-size:0.83rem;font-weight:600;}
+.lb-xp{font-size:0.75rem;color:var(--muted);}
+
+/* Help grid */
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.help-cat{background:var(--blue-light);border-radius:10px;padding:11px 13px;}
+.help-cat-title{font-size:0.83rem;font-weight:700;color:var(--blue-dark);margin-bottom:6px;}
+.help-item{font-size:0.76rem;color:var(--muted);padding:2px 0;}
+
+/* LIST type */
+.list-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.list-pill{background:var(--blue-light);color:var(--blue);padding:4px 12px;border-radius:999px;font-size:0.78rem;font-weight:500;}
+
+/* ── MEETING CARDS ── */
+.meeting-section-label{font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin:10px 0 6px;}
+.meeting-card{background:var(--white);border-radius:11px;padding:12px 14px;border-left:3px solid var(--blue);border:1px solid var(--border);border-left-width:3px;box-shadow:var(--shadow);margin-bottom:7px;display:flex;align-items:flex-start;gap:12px;}
+.meeting-card.today-card{border-left-color:var(--green);}
+.meeting-card-left{flex-shrink:0;text-align:center;}
+.meeting-time{font-size:0.95rem;font-weight:800;color:var(--blue-dark);}
+.meeting-dur{font-size:0.68rem;color:var(--muted);}
+.meeting-card-right{flex:1;min-width:0;}
+.meeting-title{font-size:0.88rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.meeting-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.meeting-badge{font-size:0.68rem;padding:2px 8px;border-radius:999px;background:var(--blue-light);color:var(--blue);font-weight:600;}
+.meeting-badge.teams{background:#F3E8FF;color:#6B1FA8;}
+.meeting-badge.zoom{background:#E8F5EC;color:#1A6B35;}
+.join-btn{display:inline-flex;align-items:center;gap:4px;background:var(--blue);color:#fff;padding:4px 11px;border-radius:999px;font-size:0.72rem;font-weight:700;text-decoration:none;transition:all 0.18s;border:none;cursor:pointer;}
+.join-btn:hover{background:var(--blue-dark);}
+.no-meetings{background:var(--green-light);border-radius:10px;padding:12px 14px;font-size:0.83rem;color:#1A6B35;text-align:center;}
+
+/* ── PROJECT CARDS ── */
+.project-card{background:var(--white);border-radius:12px;padding:14px;border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:8px;}
+.project-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.project-name{font-size:0.92rem;font-weight:700;color:var(--text);}
+.project-client{font-size:0.72rem;color:var(--muted);margin-top:2px;}
+.project-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.project-progress-row{display:flex;align-items:center;gap:10px;}
+.project-bar{flex:1;background:var(--border);border-radius:999px;height:7px;overflow:hidden;}
+.project-bar-fill{height:100%;border-radius:999px;transition:width 0.6s ease;}
+.pct-label{font-size:0.78rem;font-weight:700;color:var(--blue);min-width:36px;text-align:right;}
+.project-deadline{font-size:0.72rem;color:var(--muted);margin-top:6px;}
+.tech-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+.tech-tag{background:#F7FAFD;color:var(--muted);border:1px solid var(--border);padding:2px 8px;border-radius:6px;font-size:0.68rem;font-family:var(--mono);}
+
+/* ── ATTENDANCE CARD ── */
+.attendance-card{background:var(--white);border-radius:12px;padding:14px;border:1px solid var(--border);box-shadow:var(--shadow);margin-top:8px;}
+.att-today{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;}
+.att-cell{background:var(--blue-light);border-radius:9px;padding:9px;text-align:center;}
+.att-val{font-size:1rem;font-weight:800;color:var(--blue-dark);}
+.att-lbl{font-size:0.66rem;color:var(--muted);margin-top:2px;}
+.att-history-title{font-size:0.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin:10px 0 6px;}
+.att-dots{display:flex;gap:4px;flex-wrap:wrap;}
+.att-dot{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:0.62rem;font-weight:700;cursor:default;position:relative;}
+.att-dot[title]:hover::after{content:attr(title);position:absolute;bottom:32px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:3px 8px;border-radius:6px;font-size:0.65rem;white-space:nowrap;z-index:10;}
+.att-dot.present{background:#E8F5EC;color:#1A6B35;}
+.att-dot.wfh{background:#F3E8FF;color:#6B1FA8;}
+.att-dot.absent{background:#FEE8E8;color:#C0392B;}
+.att-dot.half{background:#FFF4E8;color:#A84500;}
+.att-dot.today-dot{ring:2px solid var(--blue);box-shadow:0 0 0 2px var(--blue);}
+.att-summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.att-sum-pill{padding:4px 10px;border-radius:999px;font-size:0.74rem;font-weight:600;}
+
+/* Quick replies */
+.qr-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-left:38px;}
+.qr-btn{background:var(--white);color:var(--blue);border:1.5px solid rgba(0,91,170,0.2);border-radius:999px;padding:5px 13px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.18s;font-family:var(--font);}
+.qr-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+/* Typing */
+.typing-wrap{display:flex;align-items:flex-end;gap:8px;}
+.typing-bubble{background:var(--white);border:1px solid var(--border);border-radius:18px;border-bottom-left-radius:4px;padding:12px 16px;box-shadow:var(--shadow);}
+.typing{display:flex;gap:5px;align-items:center;}
+.typing span{width:7px;height:7px;background:var(--blue);border-radius:50%;animation:dot 1.4s infinite;}
+.typing span:nth-child(2){animation-delay:0.2s;}
+.typing span:nth-child(3){animation-delay:0.4s;}
+@keyframes dot{0%,80%,100%{opacity:0.25;transform:scale(0.8);}40%{opacity:1;transform:scale(1.1);}}
+
+/* ═══════════════════════════════════════════
+   INPUT BAR
+═══════════════════════════════════════════ */
+#input-area{padding:12px 20px 16px;background:var(--white);border-top:1px solid var(--border);flex-shrink:0;}
+.input-row{display:flex;gap:8px;align-items:center;}
+#msg-input{flex:1;padding:11px 16px;border:1.5px solid var(--border);border-radius:999px;font-size:0.875rem;background:var(--bg);outline:none;font-family:var(--font);color:var(--text);transition:border 0.2s;}
+#msg-input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(0,91,170,0.08);}
+.send-btn{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-mid));color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;box-shadow:0 3px 10px rgba(0,91,170,0.3);}
+.send-btn:hover{transform:scale(1.08);box-shadow:0 5px 16px rgba(0,91,170,0.4);}
+.clear-btn{width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--muted);font-size:15px;display:flex;align-items:center;justify-content:center;transition:all 0.18s;flex-shrink:0;}
+.clear-btn:hover{background:var(--border);color:var(--text);}
+.suggestion-row{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;padding-bottom:2px;}
+.suggestion-row::-webkit-scrollbar{height:0;}
+.suggestion{background:var(--blue-light);color:var(--blue);border:none;border-radius:999px;padding:5px 12px;font-size:0.75rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--font);transition:all 0.18s;}
+.suggestion:hover{background:var(--blue);color:#fff;}
+
+/* ═══════════════════════════════════════════
+   ADMIN DASHBOARD PAGE
+═══════════════════════════════════════════ */
+#admin-page{flex:1;overflow-y:auto;padding:20px 22px;}
+.page-title{font-size:1.2rem;font-weight:800;color:var(--text);margin-bottom:4px;}
+.page-sub{font-size:0.8rem;color:var(--muted);margin-bottom:20px;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+@media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+.stat-card{background:var(--white);border-radius:12px;padding:16px;border:1px solid var(--border);box-shadow:var(--shadow);border-top:3px solid var(--blue);}
+.stat-card.green{border-top-color:var(--green);}
+.stat-card.orange{border-top-color:#F97316;}
+.stat-card.purple{border-top-color:#8B5CF6;}
+.stat-icon{font-size:1.4rem;margin-bottom:8px;}
+.stat-num{font-size:1.7rem;font-weight:800;color:var(--text);}
+.stat-label{font-size:0.74rem;color:var(--muted);margin-top:3px;}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+@media(max-width:900px){.admin-grid{grid-template-columns:1fr;}}
+.admin-card{background:var(--white);border-radius:12px;padding:16px;border:1px solid var(--border);box-shadow:var(--shadow);}
+.admin-card-title{font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+.leave-item{padding:10px 0;border-bottom:1px solid var(--border);}
+.leave-item:last-child{border-bottom:none;}
+.leave-item-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.leave-name{font-size:0.85rem;font-weight:600;}
+.leave-meta{font-size:0.75rem;color:var(--muted);}
+.action-row{display:flex;gap:7px;margin-top:6px;}
+.action-btn{padding:4px 12px;border-radius:999px;font-size:0.72rem;font-weight:700;cursor:pointer;border:none;font-family:var(--font);transition:all 0.18s;}
+.approve-btn{background:#E8F5EC;color:#1A6B35;}.approve-btn:hover{background:#1A6B35;color:#fff;}
+.reject-btn{background:#FEE8E8;color:#C0392B;}.reject-btn:hover{background:#C0392B;color:#fff;}
+.resolve-btn{background:var(--blue-light);color:var(--blue);}.resolve-btn:hover{background:var(--blue);color:#fff;}
+.lb-section{margin-top:12px;}
+.lb-entry{display:flex;align-items:center;gap:11px;padding:8px 0;border-bottom:1px solid var(--border);}
+.lb-entry:last-child{border-bottom:none;}
+.lb-pos{font-size:1.1rem;width:26px;text-align:center;}
+.lb-info{flex:1;}
+.lb-emp-name{font-size:0.85rem;font-weight:600;}
+.lb-emp-dept{font-size:0.72rem;color:var(--muted);}
+.lb-xp-val{font-size:0.78rem;font-weight:600;color:var(--blue);}
+.lb-progress{margin-top:4px;background:var(--border);height:4px;border-radius:999px;overflow:hidden;}
+.lb-progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-mid));border-radius:999px;}
+.att-today-grid{display:flex;flex-direction:column;gap:6px;}
+.att-row-admin{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);}
+.att-row-admin:last-child{border-bottom:none;}
+.att-emp-name{flex:1;font-size:0.82rem;font-weight:500;}
+.att-time{font-size:0.75rem;color:var(--muted);font-family:var(--mono);}
+
+/* Projects overview */
+.project-row-admin{padding:10px 0;border-bottom:1px solid var(--border);}
+.project-row-admin:last-child{border-bottom:none;}
+.project-row-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.project-row-name{font-size:0.85rem;font-weight:600;}
+.proj-bar{background:var(--border);height:6px;border-radius:999px;overflow:hidden;margin-top:4px;}
+.proj-bar-fill{height:100%;border-radius:999px;}
+
+/* ═══════════════════════════════════════════
+   MODALS / FORMS
+═══════════════════════════════════════════ */
+#modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:100;display:none;align-items:center;justify-content:center;backdrop-filter:blur(3px);}
+#modal-overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:16px;padding:24px 26px;width:90%;max-width:460px;box-shadow:var(--shadow-lg);animation:modalIn 0.25s ease;}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95)translateY(10px);}to{opacity:1;transform:none;}}
+.modal-title{font-size:1rem;font-weight:800;color:var(--text);margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--blue-light);display:flex;justify-content:space-between;align-items:center;}
+.modal-close{background:var(--bg);border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;}
+.form-group{margin-bottom:14px;}
+.form-label{display:block;font-size:0.78rem;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.05em;}
+.form-input,.form-select,.form-textarea{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:0.875rem;font-family:var(--font);color:var(--text);background:var(--bg);outline:none;transition:border 0.2s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(0,91,170,0.08);}
+.form-textarea{resize:vertical;min-height:80px;line-height:1.5;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-submit{width:100%;padding:11px;background:linear-gradient(135deg,var(--blue),var(--blue-mid));color:#fff;border:none;border-radius:999px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:var(--font);transition:all 0.2s;margin-top:4px;}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,91,170,0.35);}
+.anon-note{background:#FFF4E8;border-radius:8px;padding:9px 12px;font-size:0.78rem;color:#A84500;margin-bottom:14px;display:flex;gap:7px;align-items:flex-start;}
+
+/* Toast */
+#toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#fff;padding:11px 18px;border-radius:10px;font-size:0.85rem;font-weight:500;box-shadow:var(--shadow-lg);z-index:200;opacity:0;transition:opacity 0.3s;pointer-events:none;}
+#toast.show{opacity:1;}
+#toast.success{background:var(--green);}
+#toast.error{background:#E74C3C;}
+
+/* ═══════════════════════════════════════════
+   LOGIN SCREEN
+═══════════════════════════════════════════ */
+#login-screen{min-height:100vh;background:linear-gradient(135deg,#0C1F38 0%,#003D73 50%,#0C2D20 100%);display:flex;align-items:center;justify-content:center;padding:20px;}
+.login-box{background:rgba(255,255,255,0.97);border-radius:20px;padding:36px 40px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.login-logo{text-align:center;margin-bottom:28px;}
+.login-logo-mark{background:linear-gradient(135deg,var(--blue-dark),var(--blue));display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,91,170,0.35);}
+.login-logo-mark span{font-size:26px;}
+.login-product{font-size:1.35rem;font-weight:800;color:var(--text);letter-spacing:-0.02em;}
+.login-product span{color:var(--blue);}
+.login-sub{font-size:0.82rem;color:var(--muted);margin-top:4px;}
+.login-title{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:18px;}
+.login-hint{background:var(--blue-light);border-radius:9px;padding:10px 13px;margin-top:16px;}
+.login-hint-title{font-size:0.72rem;font-weight:700;color:var(--blue-dark);margin-bottom:6px;}
+.login-hint-row{display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);margin:3px 0;}
+.login-hint-row code{font-family:var(--mono);background:rgba(0,91,170,0.08);color:var(--blue);padding:1px 5px;border-radius:4px;}
+.login-error{background:#FEE8E8;color:#C0392B;border-radius:8px;padding:9px 12px;font-size:0.8rem;margin-bottom:12px;display:none;}
+
+/* ── MEETINGS PAGE ── */
+#meetings-page{overflow-y:auto;padding:20px 22px;}
+.meetings-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:gap;}
+.meetings-tabs{display:flex;gap:6px;}
+.mtab{padding:6px 16px;border-radius:999px;font-size:0.78rem;font-weight:600;border:1.5px solid var(--border);background:var(--white);color:var(--muted);cursor:pointer;transition:all .18s;}
+.mtab.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.create-meeting-btn{display:flex;align-items:center;gap:7px;padding:9px 18px;background:linear-gradient(135deg,var(--blue),var(--blue-mid));color:#fff;border:none;border-radius:999px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:var(--font);box-shadow:0 3px 10px rgba(0,91,170,0.28);transition:all .2s;}
+.create-meeting-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,91,170,0.38);}
+.meeting-page-card{background:var(--white);border-radius:14px;padding:16px 18px;border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:10px;display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center;transition:box-shadow .2s;}
+.meeting-page-card:hover{box-shadow:var(--shadow-lg);}
+.meeting-page-card.today-highlight{border-left:4px solid var(--green);}
+.meeting-page-card.cancelled-card{opacity:0.5;}
+.mpc-date-block{text-align:center;background:var(--blue-light);border-radius:10px;padding:10px 8px;}
+.mpc-day{font-size:1.5rem;font-weight:800;color:var(--blue-dark);line-height:1;}
+.mpc-month{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-top:3px;}
+.mpc-time{font-size:0.75rem;font-weight:700;color:var(--blue);margin-top:4px;}
+.mpc-info{}
+.mpc-title{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:5px;}
+.mpc-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+.mpc-chip{font-size:0.7rem;padding:2px 9px;border-radius:999px;font-weight:600;}
+.mpc-chip.teams{background:#F3E8FF;color:#6B1FA8;}
+.mpc-chip.zoom{background:#E8F5EC;color:#1A6B35;}
+.mpc-chip.meet{background:#FFF4E8;color:#A84500;}
+.mpc-chip.person{background:var(--blue-light);color:var(--blue);}
+.mpc-chip.dur{background:#F7FAFD;color:var(--muted);border:1px solid var(--border);}
+.mpc-desc{font-size:0.77rem;color:var(--muted);margin-top:5px;line-height:1.5;}
+.mpc-organizer{font-size:0.73rem;color:var(--muted);margin-top:4px;}
+.mpc-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
+.join-link-btn{display:inline-flex;align-items:center;gap:4px;background:var(--blue);color:#fff;padding:6px 14px;border-radius:999px;font-size:0.75rem;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:var(--font);transition:all .18s;}
+.join-link-btn:hover{background:var(--blue-dark);}
+.cancel-btn-sm{background:var(--bg);color:var(--muted);border:1px solid var(--border);padding:5px 12px;border-radius:999px;font-size:0.72rem;font-weight:600;cursor:pointer;font-family:var(--font);transition:all .18s;}
+.cancel-btn-sm:hover{background:#FEE8E8;color:#C0392B;border-color:#FECACA;}
+.today-badge-pill{background:var(--green);color:#fff;font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:999px;}
+.empty-state{text-align:center;padding:48px 24px;color:var(--muted);}
+.empty-state-icon{font-size:3rem;margin-bottom:12px;}
+.empty-state-title{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:6px;}
+.empty-state-sub{font-size:0.82rem;margin-bottom:20px;}
+/* Attendee chips */
+.attendees-section{margin-top:10px;}
+.att-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.att-chip{display:flex;align-items:center;gap:5px;background:var(--blue-light);color:var(--blue-dark);padding:4px 10px;border-radius:999px;font-size:0.75rem;font-weight:600;cursor:pointer;border:1.5px solid transparent;transition:all .18s;}
+.att-chip.selected{background:var(--blue);color:#fff;border-color:var(--blue);}
+.att-chip:hover{border-color:var(--blue);}
+
+
+/* ── SIGNUP FORM ── */
+.auth-toggle{display:flex;border-radius:999px;background:var(--bg);padding:4px;margin-bottom:22px;border:1px solid var(--border);}
+.auth-toggle-btn{flex:1;padding:8px;border-radius:999px;border:none;background:transparent;font-size:0.82rem;font-weight:600;color:var(--muted);cursor:pointer;font-family:var(--font);transition:all .2s;}
+.auth-toggle-btn.active{background:var(--white);color:var(--blue);box-shadow:0 2px 8px rgba(0,91,170,0.12);}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.signup-success{background:#E8F5EC;border:1px solid #A7D7B4;border-radius:10px;padding:14px 16px;text-align:center;margin-bottom:14px;}
+.signup-success-icon{font-size:2rem;margin-bottom:6px;}
+.signup-success-title{font-size:0.95rem;font-weight:700;color:#1A6B35;margin-bottom:4px;}
+.signup-success-sub{font-size:0.78rem;color:#2E7D4F;}
+.field-note{font-size:0.7rem;color:var(--muted);margin-top:3px;}
+.login-error{
+  background:#FEE8E8;color:#C0392B;border:1px solid #FECACA;
+  border-radius:9px;padding:10px 13px;font-size:0.82rem;
+  margin-bottom:12px;display:none;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-box" style="max-width:420px">
+    <div class="login-logo">
+      <div class="login-logo-mark"><span>🤖</span></div>
+      <div class="login-product">HCL<span>Tech</span> Assist</div>
+      <div class="login-sub">Employee AI Portal · Powered by NLP</div>
+    </div>
+
+    <!-- Toggle tabs -->
+    <div class="auth-toggle">
+      <button class="auth-toggle-btn active" id="tab-login-btn" onclick="switchAuth('login')">🔐 Sign In</button>
+      <button class="auth-toggle-btn" id="tab-signup-btn" onclick="switchAuth('signup')">✨ New Employee? Sign Up</button>
+    </div>
+
+    <!-- Error message -->
+    <div class="login-error" id="login-error"></div>
+
+    <!-- ── LOGIN FORM ── -->
+    <div id="login-form">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-input" id="l-user" placeholder="e.g. aarav.sharma" autocomplete="username"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="l-pass" type="password" placeholder="Enter your password" autocomplete="current-password"/>
+      </div>
+      <button class="form-submit" id="login-btn" onclick="doLogin()">🔐 Sign In</button>
+      <div class="login-hint" style="margin-top:14px">
+        <div class="login-hint-title">Demo Credentials</div>
+        <div class="login-hint-row"><span>👤 Employee</span><span><code>aarav.sharma</code> / <code>pass123</code></span></div>
+        <div class="login-hint-row"><span>🌱 New Joiner</span><span><code>demo</code> / <code>demo</code></span></div>
+        <div class="login-hint-row"><span>🔑 HR Admin</span><span><code>admin</code> / <code>admin123</code></span></div>
+      </div>
+    </div>
+
+    <!-- ── SIGNUP FORM ── -->
+    <div id="signup-form" style="display:none">
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input class="form-input" id="s-name" placeholder="e.g. Rahul Verma"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Work Email *</label>
+          <input class="form-input" id="s-email" type="email" placeholder="you@hcltech.com"/>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Username *</label>
+          <input class="form-input" id="s-user" placeholder="e.g. rahul.verma"/>
+          <div class="field-note">Lowercase, no spaces. Used to sign in.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Department *</label>
+          <select class="form-input" id="s-dept" style="appearance:auto">
+            <option>Engineering</option>
+            <option>Product</option>
+            <option>Design</option>
+            <option>Human Resources</option>
+            <option>Finance</option>
+            <option>Sales</option>
+            <option>Marketing</option>
+            <option>Operations</option>
+            <option>Legal</option>
+            <option>Data & Analytics</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Designation *</label>
+        <input class="form-input" id="s-desig" placeholder="e.g. Software Engineer, Product Manager, Designer"/>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <input class="form-input" id="s-pass" type="password" placeholder="Min 6 characters"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password *</label>
+          <input class="form-input" id="s-pass2" type="password" placeholder="Repeat password"/>
+        </div>
+      </div>
+      <button class="form-submit" id="signup-btn" onclick="doSignup()">✨ Create My Account</button>
+      <div class="login-hint" style="margin-top:12px">
+        <div class="login-hint-title">ℹ️ Note</div>
+        <div style="font-size:0.75rem;color:var(--muted)">Your Employee ID will be auto-generated. You will be logged in automatically after sign-up and taken through a new-joiner onboarding flow.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN APP
+═══════════════════════════════════════════ -->
+<div id="app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-logo">🤖</div>
+        <div class="brand-text">
+          <div class="brand-name">HCL<span>Tech</span></div>
+          <div class="brand-sub">Employee Assist Portal</div>
+        </div>
+      </div>
+      <div class="profile-card" id="profile-card">
+        <div class="profile-row">
+          <div class="avatar" id="sb-avatar">EE</div>
+          <div class="profile-info">
+            <div class="profile-name" id="sb-name">Employee Name</div>
+            <div class="profile-role" id="sb-role">Designation</div>
+            <div class="profile-id" id="sb-id">HCL000 · Dept</div>
+          </div>
+        </div>
+        <div class="xp-row">
+          <span class="xp-val" id="sb-xp">0 XP · 🔥 0-day streak</span>
+          <span class="xp-badge" id="sb-badge">Newcomer</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="sb-xp-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Chat</div>
+      <button class="nav-btn active" onclick="showTab('chat')" id="nav-chat"><span class="nav-icon">💬</span>Chat Assistant</button>
+
+      <div class="nav-section-label">Quick Actions</div>
+      <button class="nav-btn" onclick="sendQuick('check my leave balance')"><span class="nav-icon">🌴</span>Leave Balance</button>
+      <button class="nav-btn" onclick="sendQuick('apply leave')"><span class="nav-icon">📝</span>Apply Leave</button>
+      <button class="nav-btn" onclick="sendQuick('raise an IT ticket')"><span class="nav-icon">🎫</span>Raise IT Ticket</button>
+      <button class="nav-btn" id="nav-meetings" onclick="showTab('meetings')"><span class="nav-icon">📅</span>All Meetings</button>
+      <button class="nav-btn" onclick="sendQuick('schedule a meeting')"><span class="nav-icon">➕</span>Schedule Meeting</button>
+      <button class="nav-btn" onclick="sendQuick('project status')"><span class="nav-icon">🚀</span>Project Status</button>
+      <button class="nav-btn" onclick="sendQuick('attendance status')"><span class="nav-icon">🕐</span>Attendance</button>
+      <button class="nav-btn" onclick="sendQuick('show announcements')"><span class="nav-icon">📢</span>Announcements</button>
+      <button class="nav-btn" onclick="sendQuick('morning briefing')"><span class="nav-icon">☀️</span>Daily Briefing</button>
+      <button class="nav-btn" onclick="sendQuick('my xp points')"><span class="nav-icon">🎮</span>XP & Streaks</button>
+      <button class="nav-btn" onclick="sendQuick('anonymous feedback')"><span class="nav-icon">💬</span>Anonymous Feedback</button>
+      <button class="nav-btn" onclick="sendQuick('take quiz')"><span class="nav-icon">📚</span>Policy Quiz</button>
+      <button class="nav-btn" onclick="sendQuick('help')"><span class="nav-icon">❓</span>Help</button>
+
+      <div class="nav-section-label" id="admin-nav-label" style="display:none">Admin</div>
+      <button class="nav-btn" id="nav-admin" style="display:none" onclick="showTab('admin')"><span class="nav-icon">🛠</span>Admin Dashboard</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="logout-btn" onclick="doLogout()"><span>🚪</span>Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div id="main">
+    <div id="header">
+      <div class="header-title">
+        <div class="bot-status">
+          <div class="online-dot"></div>
+          <div>
+            <div class="header-bot-name">HCLTech Assist</div>
+            <div class="header-bot-sub">AI-powered HR &amp; IT Support</div>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="header-chip" onclick="openModal('apply_leave')">🌴 Apply Leave</button>
+        <button class="header-chip" onclick="openModal('raise_ticket')">🎫 New Ticket</button>
+        <button class="header-chip" onclick="openModal('schedule_meeting')">📅 Schedule Meeting</button>
+        <button class="header-chip" onclick="doCheckIn()">✅ Check In</button>
+        <button class="header-chip" onclick="doCheckOut()">🚪 Check Out</button>
+      </div>
+    </div>
+
+    <div id="page">
+      <!-- Chat page -->
+      <div id="chat-page">
+        <div class="suggestion-row" style="padding:10px 20px 0">
+          <button class="suggestion" onclick="sendQuick('my meetings today')">📅 My Meetings</button>
+          <button class="suggestion" onclick="sendQuick('project status')">🚀 Projects</button>
+          <button class="suggestion" onclick="sendQuick('attendance status')">🕐 Attendance</button>
+          <button class="suggestion" onclick="sendQuick('leave balance')">🌴 Leave Balance</button>
+          <button class="suggestion" onclick="sendQuick('raise a ticket')">🎫 IT Ticket</button>
+          <button class="suggestion" onclick="sendQuick('morning briefing')">☀️ Briefing</button>
+          <button class="suggestion" onclick="sendQuick('announcements')">📢 News</button>
+        </div>
+        <div id="chat-messages"></div>
+        <div id="input-area">
+          <div class="input-row">
+            <input id="msg-input" placeholder="Type a message… (e.g. 'show my meetings for today')" onkeydown="if(event.key==='Enter')sendMsg()"/>
+            <button class="send-btn" onclick="sendMsg()" title="Send">➤</button>
+            <button class="clear-btn" onclick="clearChat()" title="Clear chat">🗑</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meetings page -->
+      <div id="meetings-page" style="display:none;flex:1;flex-direction:column;overflow:hidden"></div>
+      <!-- Admin page -->
+      <div id="admin-page" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modal-title">Form <button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+const API = '';
+let STATE = { user: null, quizState: null, activeTab: 'chat' };
+
+/* ═══════════════════════════════════════════
+   API HELPERS
+═══════════════════════════════════════════ */
+async function api(method, path, body) {
+  const opts = { method, credentials: 'include', headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch(API + path, opts);
+  return r.json();
+}
+
+/* ═══════════════════════════════════════════
+   AUTH
+═══════════════════════════════════════════ */
+async function doLogin() {
+  const user = document.getElementById('l-user').value.trim();
+  const pass = document.getElementById('l-pass').value;
+  const errEl = document.getElementById('login-error');
+  errEl.style.display = 'none';
+
+  if (!user || !pass) { showLoginError('Please enter both username and password'); return; }
+
+  const btn = document.getElementById('login-btn');
+  const origText = btn ? btn.textContent : '';
+  if (btn) { btn.textContent = 'Signing in…'; btn.disabled = true; }
+
+  try {
+    const r = await fetch('/api/auth/login', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: user, password: pass })
+    });
+    const data = await r.json();
+
+    if (data.error) {
+      showLoginError(data.error);
+      if (btn) { btn.textContent = origText; btn.disabled = false; }
+      return;
+    }
+    if (!data.user) {
+      showLoginError('Unexpected server response. Please try again.');
+      if (btn) { btn.textContent = origText; btn.disabled = false; }
+      return;
+    }
+    STATE.user = data.user;
+    // Store session marker in memory
+    STATE.loggedIn = true;
+    initApp();
+    if (data.show_briefing) setTimeout(() => sendQuick('morning briefing'), 800);
+  } catch(e) {
+    showLoginError('Cannot reach server. Make sure Flask is running: python3 app.py');
+    if (btn) { btn.textContent = origText; btn.disabled = false; }
+  }
+}
+
+function showLoginError(msg) {
+  const el = document.getElementById('login-error');
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+}
+
+// showError replaced by showLoginError
+
+
+async function doLogout() {
+  await api('POST', '/api/auth/logout');
+  STATE.user = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('chat-messages').innerHTML = '';
+}
+
+function initApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'grid';
+  updateSidebar();
+  addWelcomeMessage();
+}
+
+function updateSidebar() {
+  const u = STATE.user;
+  document.getElementById('sb-avatar').textContent = u.avatar_initials || 'EE';
+  document.getElementById('sb-name').textContent = u.full_name;
+  document.getElementById('sb-role').textContent = u.designation;
+  document.getElementById('sb-id').textContent = `${u.employee_id} · ${u.department}`;
+  const xp = u.xp_points, nx = xp < 100 ? 100 : xp < 400 ? 400 : 1000;
+  document.getElementById('sb-xp').textContent = `${xp} XP · 🔥 ${u.streak_days}-day streak`;
+  document.getElementById('sb-badge').textContent = badgeIcon(u.badge) + ' ' + u.badge;
+  document.getElementById('sb-xp-bar').style.width = Math.min(100, Math.round(xp/nx*100)) + '%';
+  if (u.role === 'admin') {
+    document.getElementById('admin-nav-label').style.display = '';
+    document.getElementById('nav-admin').style.display = '';
+  }
+}
+
+function badgeIcon(b) { return b === 'Champion' ? '🏆' : b === 'Regular' ? '⭐' : '🌱'; }
+
+/* ═══════════════════════════════════════════
+   TABS
+═══════════════════════════════════════════ */
+function showTab(tab) {
+  STATE.activeTab = tab;
+  document.getElementById('chat-page').style.display     = tab === 'chat'     ? 'flex'  : 'none';
+  document.getElementById('meetings-page').style.display = tab === 'meetings'  ? 'block' : 'none';
+  document.getElementById('admin-page').style.display    = tab === 'admin'    ? 'block' : 'none';
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('nav-' + tab)?.classList.add('active');
+  if (tab === 'admin')    loadAdminDashboard();
+  if (tab === 'meetings') loadMeetingsPage('upcoming');
+}
+
+/* ═══════════════════════════════════════════
+   CHAT
+═══════════════════════════════════════════ */
+function addWelcomeMessage() {
+  const name = STATE.user.full_name.split(' ')[0];
+  const h = new Date().getHours();
+  const tod = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  appendBotMsg({
+    text: `${tod}, **${name}**! 👋 Welcome to **HCLTech Assist** — your AI-powered workplace companion. I can help with meetings, projects, attendance, leave, IT support, HR policies, and more.`,
+    type: 'text',
+    quick_replies: ['📅 My Meetings', '🚀 Projects', '🕐 Attendance', '📋 Leave Balance', '🎫 Raise Ticket', '❓ Help']
+  });
+}
+
+async function sendMsg() {
+  const input = document.getElementById('msg-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  appendUserMsg(text);
+  showTyping();
+  try {
+    const r = await api('POST', '/api/chat', { message: text });
+    hideTyping();
+    if (r.response) {
+      const resp = r.response;
+      if (resp.type === 'quiz') { STATE.quizState = { questions: resp.data.questions, current: 0, score: 0 }; }
+      appendBotMsg(resp);
+    }
+  } catch(e) {
+    hideTyping();
+    appendBotMsg({ text: '⚠️ Connection error. Please make sure the Flask server is running on port 5000.', type: 'text', quick_replies: [] });
+  }
+}
+
+// Quick replies that open a modal directly instead of going to chat
+const MODAL_SHORTCUTS = {
+  '📅 schedule new meeting': 'schedule_meeting',
+  'schedule new meeting':    'schedule_meeting',
+  '📝 apply leave':          'apply_leave',
+  '🎫 raise ticket':         'raise_ticket',
+  '💬 anonymous feedback':   'anonymous_feedback',
+};
+function sendQuick(text) {
+  const key = text.toLowerCase();
+  if (MODAL_SHORTCUTS[key]) { openModal(MODAL_SHORTCUTS[key]); return; }
+  document.getElementById('msg-input').value = text;
+  if (STATE.activeTab !== 'chat') showTab('chat');
+  sendMsg();
+}
+
+function clearChat() {
+  document.getElementById('chat-messages').innerHTML = '';
+  STATE.quizState = null;
+  addWelcomeMessage();
+}
+
+function now() {
+  return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+}
+
+function appendUserMsg(text) {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg-wrap user';
+  wrap.innerHTML = `<div class="bubble user">${escHtml(text)}</div>`;
+  document.getElementById('chat-messages').appendChild(wrap);
+  scrollChat();
+}
+
+function appendBotMsg(resp) {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg-wrap bot';
+  const content = buildBotContent(resp);
+  wrap.innerHTML = `
+    <div class="msg-avatar">🤖</div>
+    <div style="max-width:75%">
+      <div class="bubble bot">${mdBold(escHtml(resp.text || ''))}</div>
+      ${content}
+      ${buildQuickReplies(resp.quick_replies)}
+      <div class="msg-time bot-time">${now()}</div>
+    </div>`;
+  document.getElementById('chat-messages').appendChild(wrap);
+  scrollChat();
+}
+
+function buildBotContent(resp) {
+  const t = resp.type; const d = resp.data || {};
+  if (t === 'card')          return buildCard(d);
+  if (t === 'table')         return buildTable(d);
+  if (t === 'announcements') return buildAnnouncements(d);
+  if (t === 'onboarding')    return buildOnboarding(d);
+  if (t === 'briefing')      return buildBriefing(d);
+  if (t === 'xp_card')       return buildXpCard(d);
+  if (t === 'help_card')     return buildHelpCard(d);
+  if (t === 'list')          return buildList(d);
+  if (t === 'meeting_card')  return buildMeetingCard(d);
+  if (t === 'project_card')  return buildProjectCard(d);
+  if (t === 'attendance_card') return buildAttendanceCard(d);
+  if (t === 'form')          { setTimeout(() => openModal(d.form_type), 100); return ''; }
+  if (t === 'quiz')          { setTimeout(() => showQuizStep(), 100); return ''; }
+  if (t === 'faq_menu')      return buildFaqMenu(d);
+  return '';
+}
+
+/* ── Card renderers ── */
+function buildCard(d) {
+  if (!d.items) return '';
+  const pills = d.items.map(i => `<span class="pill ${i.color||'blue'}">● ${i.label}: <b>${i.value}</b></span>`).join('');
+  return `<div class="pills-row" style="margin-top:8px">${pills}</div>`;
+}
+
+function buildTable(d) {
+  if (!d.headers) return '';
+  const th = d.headers.map(h => `<th>${h}</th>`).join('');
+  const rows = (d.rows||[]).map(row => {
+    const cells = row.map((c, i) => {
+      if (i === row.length-1) {
+        const cls = c.toLowerCase().replace(/\s+/g,'-');
+        return `<td><span class="status-badge ${cls}">${c}</span></td>`;
+      }
+      return `<td>${escHtml(c)}</td>`;
+    }).join('');
+    return `<tr>${cells}</tr>`;
+  }).join('');
+  return `<table class="hcl-table"><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function buildAnnouncements(d) {
+  const list = (d.announcements||[]).map(a => {
+    const prio = (a.priority||'Normal').toLowerCase();
+    return `<div class="ann-card ${prio}"><div class="ann-title">${escHtml(a.title)}</div><div class="ann-body">${escHtml((a.content||'').substring(0,120))}…</div></div>`;
+  }).join('');
+  return `<div class="ann-list" style="margin-top:8px">${list}</div>`;
+}
+
+function buildOnboarding(d) {
+  const steps = (d.steps||[]).map(s => {
+    const cls = s.done ? 'done' : 'todo';
+    const icon = s.done ? '✓' : s.step;
+    const tc = s.done ? 'done-txt' : '';
+    return `<div class="step-row"><div class="step-num ${cls}">${icon}</div><div><div class="step-title ${tc}">${s.title}</div><div class="step-desc">${s.desc}</div></div></div>`;
+  }).join('');
+  return `<div class="step-list" style="margin-top:8px">${steps}</div>`;
+}
+
+function buildBriefing(d) {
+  const meetings = (d.meetings_today||[]).map(m =>
+    `<div class="meeting-today-row">📅 ${m.time} — <b>${escHtml(m.title)}</b></div>`).join('');
+  const ann = (d.announcements||[]).map(a => `<li>${escHtml(a)}</li>`).join('');
+  const attTxt = d.attendance
+    ? (d.attendance.check_in ? `✅ Checked in at ${d.attendance.check_in}` : '⚪ Not checked in yet')
+    : '⚪ No attendance record';
+  return `
+    <div class="briefing-grid">
+      <div class="briefing-cell"><div class="briefing-val">🌴 ${d.leave_balance}</div><div class="briefing-lbl">Leave Days Left</div></div>
+      <div class="briefing-cell"><div class="briefing-val">🎫 ${d.open_tickets}</div><div class="briefing-lbl">Open Tickets</div></div>
+      <div class="briefing-cell"><div class="briefing-val">🔥 ${d.streak_days}</div><div class="briefing-lbl">Day Streak</div></div>
+    </div>
+    <div class="briefing-cell" style="margin-bottom:6px"><div style="font-size:0.78rem;color:var(--muted)">🕐 Today: ${attTxt}</div></div>
+    ${meetings}
+    ${ann ? `<div class="ann-briefing"><ul style="padding-left:14px">${ann}</ul></div>` : ''}
+    <div class="quote-box">💡 ${escHtml(d.quote||'')}</div>`;
+}
+
+function buildXpCard(d) {
+  const pct = Math.min(100, Math.round(d.xp / d.next_xp * 100));
+  const bc = (d.badge||'').toLowerCase();
+  const lb = (d.leaderboard||[]).map((e,i) => {
+    const medals = ['🥇','🥈','🥉','4️⃣','5️⃣'];
+    return `<div class="lb-row"><span class="lb-medal">${medals[i]||i+1}</span><span class="lb-name">${escHtml(e.full_name)}</span><span class="lb-xp">${e.xp_points} XP · ${badgeIcon(e.badge)} ${e.badge}</span></div>`;
+  }).join('');
+  return `<div class="xp-card">
+    <div class="xp-top"><span class="xp-num">🎮 ${d.xp} XP</span><span class="xp-badge-lg ${bc}">${badgeIcon(d.badge)} ${d.badge}</span></div>
+    <div style="font-size:0.75rem;color:var(--muted)">Progress to ${d.next_badge} (${d.xp}/${d.next_xp} XP)</div>
+    <div class="xp-bar-outer"><div class="xp-bar-inner" style="width:${pct}%"></div></div>
+    <div class="xp-streak">🔥 ${d.streak}-day login streak</div>
+    <div style="font-size:0.78rem;font-weight:700;color:var(--blue-dark);margin:10px 0 4px">🏆 Leaderboard</div>
+    ${lb}</div>`;
+}
+
+function buildHelpCard(d) {
+  const cats = (d.categories||[]).map(c =>
+    `<div class="help-cat"><div class="help-cat-title">${c.icon} ${c.title}</div>${(c.items||[]).map(i=>`<div class="help-item">→ ${i}</div>`).join('')}</div>`).join('');
+  return `<div class="help-grid">${cats}</div>`;
+}
+
+function buildList(d) {
+  const pills = (d.items||[]).map(i => `<span class="list-pill">📌 ${i}</span>`).join('');
+  return `<div class="list-pills">${pills}</div>`;
+}
+
+function buildMeetingCard(d) {
+  const today = d.today_date || new Date().toISOString().split('T')[0];
+  let html = '';
+  if (d.today && d.today.length > 0) {
+    html += `<div class="meeting-section-label">📅 Today's Meetings</div>`;
+    html += d.today.map(m => {
+      const plat = (m.platform||'Teams').toLowerCase();
+      const link = m.meeting_link ? `<a class="join-btn" href="${m.meeting_link}" target="_blank">🔗 Join ${m.platform}</a>` : '';
+      return `<div class="meeting-card today-card">
+        <div class="meeting-card-left"><div class="meeting-time">${m.time}</div><div class="meeting-dur">${m.duration_mins} min</div></div>
+        <div class="meeting-card-right">
+          <div class="meeting-title">${escHtml(m.title)}</div>
+          <div class="meeting-meta">
+            <span class="meeting-badge ${plat}">${m.platform||'Teams'}</span>
+            <span style="font-size:0.72rem;color:var(--muted)">Organizer: ${escHtml(m.organizer||'')}</span>
+            ${link}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  if (d.upcoming && d.upcoming.length > 0) {
+    html += `<div class="meeting-section-label">🗓 Upcoming (Next 7 days)</div>`;
+    html += d.upcoming.map(m => {
+      const plat = (m.platform||'Teams').toLowerCase();
+      return `<div class="meeting-card">
+        <div class="meeting-card-left"><div class="meeting-time">${m.time}</div><div class="meeting-dur">${m.date}</div></div>
+        <div class="meeting-card-right">
+          <div class="meeting-title">${escHtml(m.title)}</div>
+          <div class="meeting-meta">
+            <span class="meeting-badge ${plat}">${m.platform||'Teams'}</span>
+            <span style="font-size:0.72rem;color:var(--muted)">${m.duration_mins} min</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  return `<div style="margin-top:8px">${html}</div>`;
+}
+
+function buildProjectCard(d) {
+  const projects = (d.projects||[]).map(p => {
+    const sc = (p.status||'Active').toLowerCase().replace(/\s+/g,'-');
+    const pct = p.progress || 0;
+    const barColor = pct >= 75 ? '#00A850' : pct >= 40 ? '#F97316' : '#005BAA';
+    const tags = (p.tech_stack||'').split(',').filter(Boolean).map(t => `<span class="tech-tag">${t.trim()}</span>`).join('');
+    return `<div class="project-card">
+      <div class="project-top">
+        <div><div class="project-name">${escHtml(p.name)}</div><div class="project-client">Client: ${escHtml(p.client||'Internal')} · ${escHtml(p.department||'')}</div></div>
+        <span class="status-badge ${sc}">${p.status}</span>
+      </div>
+      <div class="project-progress-row">
+        <div class="project-bar"><div class="project-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+        <span class="pct-label">${pct}%</span>
+      </div>
+      ${p.deadline ? `<div class="project-deadline">📅 Deadline: ${p.deadline} · Manager: ${escHtml(p.manager_name||'')}</div>` : ''}
+      <div class="tech-tags">${tags}</div>
+    </div>`;
+  }).join('');
+  return `<div style="margin-top:8px">${projects}</div>`;
+}
+
+function buildAttendanceCard(d) {
+  const t = d.today;
+  const today = t ? `
+    <div class="att-today">
+      <div class="att-cell"><div class="att-val">${t.check_in||'—'}</div><div class="att-lbl">Check In</div></div>
+      <div class="att-cell"><div class="att-val">${t.check_out||'—'}</div><div class="att-lbl">Check Out</div></div>
+      <div class="att-cell"><div class="att-val">${t.hours_worked||0}h</div><div class="att-lbl">Hours Worked</div></div>
+    </div>
+    <div style="text-align:center;margin-bottom:8px"><span class="status-badge ${(t.status||'Present').toLowerCase()}">${t.status||'Present'}</span> — ${t.work_mode||'Office'}</div>
+  ` : `<div style="font-size:0.82rem;color:var(--muted);text-align:center;padding:10px">⚪ No attendance record for today yet. Use Check In button above!</div>`;
+  
+  const dots = (d.history||[]).slice(0,10).reverse().map(a => {
+    const sc = (a.status||'Present').toLowerCase().replace(/\s+/g,'');
+    const isToday = a.date === d.today_date;
+    return `<div class="att-dot ${sc} ${isToday?'today-dot':''}" title="${a.date}: ${a.status} (${a.check_in||'—'} - ${a.check_out||'—'})">${a.date.slice(-2)}</div>`;
+  }).join('');
+
+  const sm = d.summary||{};
+  const sumPills = Object.entries(sm).map(([k,v]) => {
+    const sc = k.toLowerCase().replace(/\s+/g,'-');
+    return `<span class="att-sum-pill status-badge ${sc}">${k}: ${v}</span>`;
+  }).join('');
+
+  return `<div class="attendance-card">
+    ${today}
+    <div class="att-history-title">📆 Last 10 Days</div>
+    <div class="att-dots">${dots}</div>
+    <div class="att-summary" style="margin-top:10px">${sumPills}</div>
+    <div style="font-size:0.78rem;color:var(--muted);margin-top:8px">📊 Total hours this month: <b>${d.total_hours||0}h</b></div>
+  </div>`;
+}
+
+function buildQuickReplies(qr) {
+  if (!qr || !qr.length) return '';
+  return `<div class="qr-row">${qr.map(q=>`<button class="qr-btn" onclick="sendQuick('${q.replace(/'/g,"\\'")}')">  ${escHtml(q)}</button>`).join('')}</div>`;
+}
+
+/* Quiz */
+function showQuizStep() {
+  if (!STATE.quizState) return;
+  const qs = STATE.quizState;
+  if (qs.current >= qs.questions.length) {
+    const pct = Math.round(qs.score/qs.questions.length*100);
+    const passed = pct >= 60;
+    appendBotMsg({
+      text: `${passed?'🏆':'📚'} **Quiz Complete!** You scored **${qs.score}/${qs.questions.length}** (${pct}%) — ${passed?'Passed! +50 XP 🎉':'Try again (need 60% to pass)'}`,
+      type: 'text', quick_replies: ['📝 Retake Quiz', '📋 Leave Balance', '❓ Help']
+    });
+    STATE.quizState = null; return;
+  }
+  const q = qs.questions[qs.current];
+  const opts = [{k:'A',v:q.option_a},{k:'B',v:q.option_b},{k:'C',v:q.option_c},{k:'D',v:q.option_d}];
+  const optHtml = opts.map(o => `<button class="qr-btn" onclick="answerQuiz('${o.k}','${q.correct_answer}')">${o.k}. ${escHtml(o.v)}</button>`).join('');
+  const wrap = document.createElement('div');
+  wrap.className = 'msg-wrap bot';
+  wrap.innerHTML = `
+    <div class="msg-avatar">🤖</div>
+    <div style="max-width:75%">
+      <div class="bubble bot"><b>Q${qs.current+1}/${qs.questions.length}:</b> ${escHtml(q.question)}</div>
+      <div class="qr-row">${optHtml}</div>
+    </div>`;
+  document.getElementById('chat-messages').appendChild(wrap);
+  scrollChat();
+}
+
+function answerQuiz(ans, correct) {
+  const qs = STATE.quizState;
+  if (!qs) return;
+  const correct_ = ans === correct;
+  if (correct_) qs.score++;
+  qs.current++;
+  appendBotMsg({ text: correct_ ? '✅ Correct!' : `❌ Wrong. Answer was: ${correct}`, type: 'text', quick_replies: [] });
+  setTimeout(showQuizStep, 400);
+}
+
+/* Typing indicator */
+function showTyping() {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg-wrap bot'; wrap.id = 'typing-indicator';
+  wrap.innerHTML = `<div class="msg-avatar">🤖</div><div class="typing-bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+  document.getElementById('chat-messages').appendChild(wrap);
+  scrollChat();
+}
+function hideTyping() { document.getElementById('typing-indicator')?.remove(); }
+function scrollChat() { const el = document.getElementById('chat-messages'); el.scrollTop = el.scrollHeight; }
+
+/* ═══════════════════════════════════════════
+   MODALS / FORMS
+═══════════════════════════════════════════ */
+const FORMS = {
+  apply_leave: {
+    title: '🌴 Apply for Leave',
+    html: `
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Leave Type</label>
+          <select class="form-select" id="f-ltype"><option>Casual Leave</option><option>Earned Leave</option><option>Sick Leave</option><option>Compensatory Leave</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reason</label>
+          <input class="form-input" id="f-reason" placeholder="Optional reason"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Start Date</label><input class="form-input" id="f-sdate" type="date"/></div>
+        <div class="form-group"><label class="form-label">End Date</label><input class="form-input" id="f-edate" type="date"/></div>
+      </div>
+      <button class="form-submit" onclick="submitLeave()">✅ Submit Application</button>`
+  },
+  raise_ticket: {
+    title: '🎫 Raise IT Support Ticket',
+    html: `
+      <div class="form-group"><label class="form-label">Issue Title</label><input class="form-input" id="t-title" placeholder="e.g. VPN not connecting"/></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="t-desc" placeholder="Describe the issue in detail…"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Category</label>
+          <select class="form-select" id="t-cat"><option>Network</option><option>Email</option><option>Hardware</option><option>Software</option><option>Access</option><option>General</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Priority</label>
+          <select class="form-select" id="t-pri"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
+        </div>
+      </div>
+      <button class="form-submit" onclick="submitTicket()">🚀 Submit Ticket</button>`
+  },
+  anonymous_feedback: {
+    title: '💬 Anonymous Feedback Vault',
+    html: `
+      <div class="anon-note">🔒 Your identity will NOT be recorded. This is completely anonymous.</div>
+      <div class="form-group"><label class="form-label">Your Feedback</label>
+        <textarea class="form-textarea" id="fb-text" placeholder="Share your thoughts about culture, management, tools, wellbeing, or any suggestions…" style="min-height:110px"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitFeedback()">📤 Submit Anonymously</button>`
+  },
+  schedule_meeting: {
+    title: '📅 Schedule New Meeting',
+    html: `
+      <div class="form-group"><label class="form-label">Meeting Title *</label><input class="form-input" id="m-title" placeholder="e.g. Sprint Planning, Client Sync, 1:1 with Manager"/></div>
+      <div class="form-group"><label class="form-label">Agenda / Description</label><textarea class="form-textarea" id="m-desc" placeholder="What will be discussed? Any pre-reads?" style="min-height:64px"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Date *</label><input class="form-input" id="m-date" type="date"/></div>
+        <div class="form-group"><label class="form-label">Start Time *</label><input class="form-input" id="m-time" type="time"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Duration (minutes)</label><input class="form-input" id="m-dur" type="number" value="60" min="15" max="480"/></div>
+        <div class="form-group"><label class="form-label">Platform</label>
+          <select class="form-select" id="m-plat">
+            <option value="Teams">Microsoft Teams</option>
+            <option value="Zoom">Zoom</option>
+            <option value="Google Meet">Google Meet</option>
+            <option value="In Person">In Person</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Meeting Link (optional)</label><input class="form-input" id="m-link" placeholder="https://teams.microsoft.com/..."/></div>
+      <div class="form-group">
+        <label class="form-label">Invite Attendees</label>
+        <div class="att-chips" id="attendees-chips"><span style="font-size:0.78rem;color:var(--muted)">Loading employees…</span></div>
+      </div>
+      <button class="form-submit" onclick="submitMeeting()">📅 Schedule Meeting</button>`
+  }
+};
+
+function openModal(type) {
+  const f = FORMS[type]; if (!f) return;
+  document.getElementById('modal-title').innerHTML = f.title + ' <button class="modal-close" onclick="closeModal()">✕</button>';
+  document.getElementById('modal-body').innerHTML = f.html;
+  // Set default dates
+  const today = new Date().toISOString().split('T')[0];
+  ['f-sdate','f-edate','m-date'].forEach(id => { const el=document.getElementById(id); if(el) el.value=today; });
+  const mt = document.getElementById('m-time'); if(mt) mt.value='10:00';
+  document.getElementById('modal-overlay').classList.add('open');
+  if (type === 'schedule_meeting') loadAttendeeChips();
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay'))
+    document.getElementById('modal-overlay').classList.remove('open');
+}
+
+/* Form submissions */
+async function submitLeave() {
+  const r = await api('POST', '/api/leave/apply', {
+    leave_type: document.getElementById('f-ltype').value,
+    start_date: document.getElementById('f-sdate').value,
+    end_date: document.getElementById('f-edate').value,
+    reason: document.getElementById('f-reason').value
+  });
+  closeModal(); toast(r.message||r.error, r.error?'error':'success');
+  if (!r.error) appendBotMsg({ text: r.message, type:'text', quick_replies:['📋 Leave Balance','📜 Leave History'] });
+}
+
+async function submitTicket() {
+  const title = document.getElementById('t-title').value;
+  const desc = document.getElementById('t-desc').value;
+  if (!title||!desc) { toast('Please fill in title and description','error'); return; }
+  const r = await api('POST', '/api/tickets/create', {
+    title, description: desc,
+    category: document.getElementById('t-cat').value,
+    priority: document.getElementById('t-pri').value
+  });
+  closeModal(); toast(r.message||r.error, r.error?'error':'success');
+  if (!r.error) appendBotMsg({ text: r.message, type:'text', quick_replies:['🎫 My Tickets','❓ Help'] });
+}
+
+async function submitFeedback() {
+  const text = document.getElementById('fb-text').value.trim();
+  if (!text) { toast('Please enter your feedback','error'); return; }
+  const r = await api('POST', '/api/feedback/submit', { feedback_text: text });
+  closeModal(); toast(r.message||r.error, r.error?'error':'success');
+  if (!r.error) appendBotMsg({ text: r.message, type:'text', quick_replies:['❓ Help'] });
+}
+
+async function submitMeeting() {
+  const title = document.getElementById('m-title').value.trim();
+  const date_ = document.getElementById('m-date').value;
+  const time_  = document.getElementById('m-time').value;
+  if (!title)  { toast('Please enter a meeting title','error');     return; }
+  if (!date_)  { toast('Please select a date','error');             return; }
+  if (!time_)  { toast('Please select a start time','error');       return; }
+
+  // Collect selected attendees
+  const selected = [...document.querySelectorAll('.att-chip.selected')]
+    .map(el => parseInt(el.dataset.uid)).filter(Boolean);
+
+  const r = await api('POST', '/api/meetings/create', {
+    title,
+    description:  document.getElementById('m-desc')?.value || '',
+    date:         date_,
+    time:         time_,
+    duration:     parseInt(document.getElementById('m-dur').value) || 60,
+    platform:     document.getElementById('m-plat').value,
+    meeting_link: document.getElementById('m-link')?.value || '',
+    attendees:    selected,
+  });
+  if (r.error) { toast(r.error, 'error'); return; }
+  closeModal();
+  toast(r.message || '✅ Meeting scheduled!', 'success');
+  appendBotMsg({
+    text: r.message,
+    type: 'text',
+    quick_replies: ['📅 View All Meetings', '📅 My Meetings Today']
+  });
+  // Refresh meetings page if open
+  if (STATE.activeTab === 'meetings') loadMeetingsPage(STATE.meetingsView || 'upcoming');
+}
+
+/* Attendance actions */
+async function doCheckIn() {
+  const r = await api('POST', '/api/attendance/checkin', { work_mode: 'Office' });
+  toast(r.message||r.error, r.error?'error':'success');
+  if (!r.error) appendBotMsg({ text: r.message, type:'text', quick_replies:['🕐 Attendance Status','🚀 Projects'] });
+}
+
+async function doCheckOut() {
+  const r = await api('POST', '/api/attendance/checkout', {});
+  toast(r.message||r.error, r.error?'error':'success');
+  if (!r.error) appendBotMsg({ text: r.message, type:'text', quick_replies:['🕐 Attendance Status','📅 My Meetings'] });
+}
+
+/* ═══════════════════════════════════════════
+   ADMIN DASHBOARD
+═══════════════════════════════════════════ */
+async function loadAdminDashboard() {
+  const page = document.getElementById('admin-page');
+  page.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted)">Loading dashboard…</div>';
+  const d = await api('GET', '/api/admin/stats');
+  const s = d.stats||{};
+  const leaveRows = (d.pending_leaves_list||[]).map(l => `
+    <div class="leave-item">
+      <div class="leave-item-top"><span class="leave-name">${escHtml(l.full_name)}</span><span class="leave-meta">${l.days} days</span></div>
+      <div class="leave-meta">${l.leave_type} · ${l.start_date} → ${l.end_date}</div>
+      <div class="action-row">
+        <button class="action-btn approve-btn" onclick="adminLeave(${l.id},'Approved',this)">✅ Approve</button>
+        <button class="action-btn reject-btn" onclick="adminLeave(${l.id},'Rejected',this)">❌ Reject</button>
+      </div>
+    </div>`).join('') || '<div style="color:var(--green);font-size:0.83rem;text-align:center;padding:10px">✅ No pending requests</div>';
+
+  const ticketRows = (d.open_tickets_list||[]).map(t => {
+    const pc = (t.priority||'').toLowerCase();
+    return `<div class="leave-item">
+      <div class="leave-item-top"><span class="leave-name">${escHtml(t.ticket_id)}: ${escHtml(t.title.substring(0,30))}…</span><span class="status-badge ${pc}">${t.priority}</span></div>
+      <div class="leave-meta">${escHtml(t.full_name)} · <span class="status-badge ${(t.status||'').toLowerCase().replace(/\s+/g,'')}">${t.status}</span></div>
+      <div class="action-row"><button class="action-btn resolve-btn" onclick="adminTicket('${t.ticket_id}',this)">✅ Resolve</button></div>
+    </div>`;
+  }).join('') || '<div style="color:var(--green);font-size:0.83rem;text-align:center;padding:10px">✅ No open tickets</div>';
+
+  const lbHtml = (d.leaderboard||[]).map((e,i) => {
+    const medals=['🥇','🥈','🥉','4️⃣','5️⃣'];
+    const maxXp = Math.max(...(d.leaderboard||[{xp_points:1}]).map(x=>x.xp_points),1);
+    const w = Math.round(e.xp_points/maxXp*100);
+    return `<div class="lb-entry"><span class="lb-pos">${medals[i]}</span><div class="lb-info"><div class="lb-emp-name">${escHtml(e.full_name)}</div><div class="lb-emp-dept">${e.department}</div><div class="lb-progress"><div class="lb-progress-fill" style="width:${w}%"></div></div></div><span class="lb-xp-val">${e.xp_points} XP · ${badgeIcon(e.badge)} ${e.badge}</span></div>`;
+  }).join('');
+
+  const attHtml = (d.attendance_today||[]).map(a => `
+    <div class="att-row-admin">
+      <span class="att-emp-name">${escHtml(a.full_name)}</span>
+      <span class="att-time">${a.check_in||'—'} → ${a.check_out||'—'}</span>
+      <span class="status-badge ${(a.status||'').toLowerCase()}">${a.status||'—'}</span>
+      <span class="status-badge ${(a.work_mode||'').toLowerCase()}">${a.work_mode||''}</span>
+    </div>`).join('') || '<div style="color:var(--muted);font-size:0.82rem;padding:8px">No attendance records today yet.</div>';
+
+  const projHtml = (d.projects_overview||[]).map(p => {
+    const sc = (p.status||'').toLowerCase().replace(/\s+/g,'-');
+    const barColor = p.progress>=75?'#00A850':p.progress>=40?'#F97316':'#005BAA';
+    return `<div class="project-row-admin">
+      <div class="project-row-top"><span class="project-row-name">${escHtml(p.name)}</span><span class="status-badge ${sc}">${p.status}</span></div>
+      <div class="proj-bar"><div class="proj-bar-fill" style="width:${p.progress}%;background:${barColor}"></div></div>
+      <div style="font-size:0.72rem;color:var(--muted);margin-top:3px">${p.progress}% · Deadline: ${p.deadline||'TBD'}</div>
+    </div>`;
+  }).join('');
+
+  page.innerHTML = `
+    <div class="page-title">🛠 HR Admin Dashboard</div>
+    <div class="page-sub">Real-time overview of all employee activity · ${new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">👤</div><div class="stat-num">${s.total_employees||0}</div><div class="stat-label">Total Employees</div></div>
+      <div class="stat-card orange"><div class="stat-icon">🎫</div><div class="stat-num">${s.open_tickets||0}</div><div class="stat-label">Open IT Tickets</div></div>
+      <div class="stat-card green"><div class="stat-icon">🌴</div><div class="stat-num">${s.pending_leaves||0}</div><div class="stat-label">Pending Leaves</div></div>
+      <div class="stat-card purple"><div class="stat-icon">💬</div><div class="stat-num">${s.total_feedback||0}</div><div class="stat-label">Feedback Items</div></div>
+      <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-num">${s.meetings_today||0}</div><div class="stat-label">Meetings Today</div></div>
+      <div class="stat-card green"><div class="stat-icon">🚀</div><div class="stat-num">${s.active_projects||0}</div><div class="stat-label">Active Projects</div></div>
+      <div class="stat-card orange"><div class="stat-icon">🕐</div><div class="stat-num">${s.present_today||0}</div><div class="stat-label">Present Today</div></div>
+      <div class="stat-card"><div class="stat-icon">📨</div><div class="stat-num">${s.msgs_today||0}</div><div class="stat-label">Messages Today</div></div>
+    </div>
+    <div class="admin-grid">
+      <div class="admin-card"><div class="admin-card-title">🌴 Pending Leave Requests</div>${leaveRows}</div>
+      <div class="admin-card"><div class="admin-card-title">🎫 Open IT Tickets</div>${ticketRows}</div>
+    </div>
+    <div class="admin-grid">
+      <div class="admin-card"><div class="admin-card-title">🕐 Today's Attendance</div><div class="att-today-grid">${attHtml}</div></div>
+      <div class="admin-card"><div class="admin-card-title">🚀 Project Progress Overview</div>${projHtml}</div>
+    </div>
+    <div class="admin-card" style="margin-bottom:16px"><div class="admin-card-title">🏆 Employee Engagement Leaderboard</div>${lbHtml}</div>`;
+}
+
+async function adminLeave(id, status, btn) {
+  btn.disabled = true;
+  const r = await api('PATCH', `/api/admin/leave/${id}`, { status });
+  toast(r.message||r.error, r.error?'error':'success');
+  btn.closest('.leave-item').style.opacity = '0.5';
+}
+
+async function adminTicket(tid, btn) {
+  btn.disabled = true;
+  const r = await api('PATCH', `/api/admin/ticket/${tid}`, { status: 'Resolved' });
+  toast(r.message||r.error, r.error?'error':'success');
+  btn.closest('.leave-item').style.opacity = '0.5';
+}
+
+/* ═══════════════════════════════════════════
+   UTILS
+═══════════════════════════════════════════ */
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function mdBold(s) { return s.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>'); }
+
+let toastTimer;
+function toast(msg, type = '') {
+  const el = document.getElementById('toast');
+  el.textContent = (msg||'').replace(/\*\*/g,'');
+  el.className = `show ${type}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.className='', 3500);
+}
+
+/* Enter key on login */
+document.addEventListener('DOMContentLoaded', () => {
+  const lpass = document.getElementById('l-pass');
+  const luser = document.getElementById('l-user');
+  if (lpass) lpass.addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+  if (luser) luser.addEventListener('keydown', e => { if(e.key==='Enter') { const p=document.getElementById('l-pass'); if(p) p.focus(); } });
+});
+
+/* ═══════════════════════════════════════════
+   ATTENDEE CHIPS — loaded when modal opens
+═══════════════════════════════════════════ */
+async function loadAttendeeChips() {
+  const container = document.getElementById('attendees-chips');
+  if (!container) return;
+  container.innerHTML = '<span style="font-size:0.78rem;color:var(--muted)">Loading…</span>';
+  const r = await api('GET', '/api/users/list');
+  if (r.error || !r.users) { container.innerHTML = '<span style="color:red;font-size:0.78rem">Failed to load</span>'; return; }
+  container.innerHTML = r.users.map(u =>
+    `<div class="att-chip" data-uid="${u.id}" onclick="toggleAttendee(this)">
+       <span style="font-size:0.85rem;font-weight:700">${escHtml(u.avatar_initials)}</span>
+       <span>${escHtml(u.full_name.split(' ')[0])}</span>
+     </div>`
+  ).join('');
+}
+
+function toggleAttendee(el) { el.classList.toggle('selected'); }
+
+/* ═══════════════════════════════════════════
+   MEETINGS PAGE
+═══════════════════════════════════════════ */
+async function loadMeetingsPage(view) {
+  view = view || 'upcoming';
+  STATE.meetingsView = view;
+  const page = document.getElementById('meetings-page');
+  const today = new Date().toISOString().split('T')[0];
+
+  const toolbarHtml = `
+    <div class="meetings-toolbar">
+      <div>
+        <div class="page-title">📅 Meeting Schedule</div>
+        <div class="page-sub">Manage, join, and schedule your meetings</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="meetings-tabs">
+          <button class="mtab ${view==='upcoming'?'active':''}" onclick="loadMeetingsPage('upcoming')">Upcoming</button>
+          <button class="mtab ${view==='all'?'active':''}" onclick="loadMeetingsPage('all')">All</button>
+          <button class="mtab ${view==='past'?'active':''}" onclick="loadMeetingsPage('past')">Past</button>
+        </div>
+        <button class="create-meeting-btn" onclick="openModal('schedule_meeting')">
+          ＋ Schedule Meeting
+        </button>
+      </div>
+    </div>`;
+
+  page.innerHTML = toolbarHtml + '<div id="meetings-list" style="padding-bottom:20px"><div class="empty-state"><div class="empty-state-icon">⏳</div><div>Loading meetings…</div></div></div>';
+
+  const r = await api('GET', `/api/meetings?view=${view}`);
+  const list = document.getElementById('meetings-list');
+  if (!r.meetings || r.meetings.length === 0) {
+    list.innerHTML = `<div class="empty-state">
+      <div class="empty-state-icon">📅</div>
+      <div class="empty-state-title">${view === 'past' ? 'No past meetings' : 'No upcoming meetings'}</div>
+      <div class="empty-state-sub">${view === 'past' ? 'Your past meetings will appear here.' : 'Your schedule is clear! Schedule a meeting to get started.'}</div>
+      <button class="create-meeting-btn" onclick="openModal('schedule_meeting')">＋ Schedule Meeting</button>
+    </div>`;
+    return;
+  }
+
+  // Group by date
+  const groups = {};
+  r.meetings.forEach(m => {
+    if (!groups[m.date]) groups[m.date] = [];
+    groups[m.date].push(m);
+  });
+
+  let html = '';
+  Object.keys(groups).sort().forEach(d => {
+    const isToday = d === today;
+    const label = isToday ? '📅 Today — ' + fmtDate(d) : fmtDate(d);
+    html += `<div style="font-size:0.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:14px 0 8px;display:flex;align-items:center;gap:8px">
+      ${label}${isToday ? '<span class="today-badge-pill">TODAY</span>' : ''}
+    </div>`;
+    groups[d].forEach(m => {
+      const plat = (m.platform||'Teams').toLowerCase().replace(' ','');
+      const cancelled = m.status === 'Cancelled';
+      const isOrganizer = STATE.user && m.organizer_id === STATE.user.id;
+      const joinBtn = m.meeting_link && !cancelled
+        ? `<a class="join-link-btn" href="${m.meeting_link}" target="_blank">🔗 Join</a>` : '';
+      const cancelBtn = isOrganizer && !cancelled
+        ? `<button class="cancel-btn-sm" onclick="cancelMeeting(${m.id}, this)">✕ Cancel</button>` : '';
+      const statusBadge = cancelled ? '<span class="status-badge" style="background:#FEE8E8;color:#C0392B">Cancelled</span>' :
+                          isToday   ? '<span class="status-badge active">Scheduled</span>' : '';
+      html += `<div class="meeting-page-card ${isToday?'today-highlight':''} ${cancelled?'cancelled-card':''}">
+        <div class="mpc-date-block">
+          <div class="mpc-day">${new Date(d+'T00:00:00').getDate()}</div>
+          <div class="mpc-month">${new Date(d+'T00:00:00').toLocaleString('en',{month:'short'})}</div>
+          <div class="mpc-time">${m.time}</div>
+        </div>
+        <div class="mpc-info">
+          <div class="mpc-title">${escHtml(m.title)} ${statusBadge}</div>
+          <div class="mpc-meta">
+            <span class="mpc-chip ${plat}">${m.platform||'Teams'}</span>
+            <span class="mpc-chip dur">⏱ ${m.duration_mins} min</span>
+            ${m.organizer_name ? `<span class="mpc-chip dur">👤 ${escHtml(m.organizer_name)}</span>` : ''}
+          </div>
+          ${m.description ? `<div class="mpc-desc">${escHtml(m.description)}</div>` : ''}
+        </div>
+        <div class="mpc-actions">${joinBtn}${cancelBtn}</div>
+      </div>`;
+    });
+  });
+  list.innerHTML = html;
+}
+
+async function cancelMeeting(id, btn) {
+  if (!confirm('Cancel this meeting?')) return;
+  btn.disabled = true;
+  const r = await api('DELETE', `/api/meetings/${id}`);
+  toast(r.message || r.error, r.error ? 'error' : 'success');
+  if (!r.error) loadMeetingsPage(STATE.meetingsView || 'upcoming');
+}
+
+function fmtDate(d) {
+  return new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+}
+
+
+/* ═══════════════════════════════════════════
+   AUTH — LOGIN / SIGNUP TOGGLE
+═══════════════════════════════════════════ */
+function switchAuth(mode) {
+  const loginForm  = document.getElementById('login-form');
+  const signupForm = document.getElementById('signup-form');
+  const loginBtn   = document.getElementById('tab-login-btn');
+  const signupBtn  = document.getElementById('tab-signup-btn');
+  const errEl      = document.getElementById('login-error');
+  errEl.style.display = 'none'; errEl.textContent = '';
+
+  if (mode === 'login') {
+    loginForm.style.display  = 'block';
+    signupForm.style.display = 'none';
+    loginBtn.classList.add('active');
+    signupBtn.classList.remove('active');
+  } else {
+    loginForm.style.display  = 'none';
+    signupForm.style.display = 'block';
+    signupBtn.classList.add('active');
+    loginBtn.classList.remove('active');
+  }
+}
+
+async function doSignup() {
+  var name  = document.getElementById('s-name').value.trim();
+  var email = document.getElementById('s-email').value.trim();
+  var user  = document.getElementById('s-user').value.trim().toLowerCase();
+  var dept  = document.getElementById('s-dept').value;
+  var desig = document.getElementById('s-desig').value.trim();
+  var pass1 = document.getElementById('s-pass').value;
+  var pass2 = document.getElementById('s-pass2').value;
+  var errEl = document.getElementById('login-error');
+  errEl.style.display = 'none'; errEl.textContent = '';
+
+  if (!name || !email || !user || !pass1 || !desig) {
+    errEl.textContent = 'Please fill in all required fields.';
+    errEl.style.display = 'block'; return;
+  }
+  if (pass1.length < 6) {
+    errEl.textContent = 'Password must be at least 6 characters.';
+    errEl.style.display = 'block'; return;
+  }
+  if (pass1 !== pass2) {
+    errEl.textContent = 'Passwords do not match. Please re-enter.';
+    errEl.style.display = 'block'; return;
+  }
+  if (!/^[a-z0-9._-]+$/.test(user)) {
+    errEl.textContent = 'Username: lowercase letters, numbers, dots or hyphens only.';
+    errEl.style.display = 'block'; return;
+  }
+
+  var btn = document.getElementById('signup-btn');
+  btn.textContent = 'Creating account...'; btn.disabled = true;
+
+  try {
+    var resp = await fetch('/api/auth/signup', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        full_name:   name,
+        email:       email,
+        username:    user,
+        password:    pass1,
+        department:  dept,
+        designation: desig
+      })
+    });
+    var data = await resp.json();
+
+    if (data.error) {
+      errEl.textContent = data.error;
+      errEl.style.display = 'block';
+      btn.textContent = 'Create My Account'; btn.disabled = false;
+      return;
+    }
+    if (!data.user) {
+      errEl.textContent = 'Unexpected response from server. Please try again.';
+      errEl.style.display = 'block';
+      btn.textContent = 'Create My Account'; btn.disabled = false;
+      return;
+    }
+
+    // Success — log the user in
+    STATE.user = data.user;
+    STATE.loggedIn = true;
+    initApp();
+
+    // Show welcome message after UI loads
+    var firstName = data.user.full_name.split(' ')[0];
+    var empId     = data.user.employee_id;
+    var dept2     = data.user.department;
+    var desig2    = data.user.designation;
+
+    setTimeout(function() {
+      appendBotMsg({
+        text: 'Welcome to HCLTech, **' + firstName + '**! Your account has been created successfully. ' +
+              'Employee ID: **' + empId + '** | Department: **' + dept2 + '** | Role: **' + desig2 + '**. ' +
+              'Let me walk you through your onboarding checklist!',
+        type: 'text',
+        quick_replies: ['Start Onboarding', 'Leave Policy', 'Working Hours', 'Help']
+      });
+    }, 500);
+    setTimeout(function() { sendQuick('help me with onboarding'); }, 1600);
+
+  } catch(e) {
+    errEl.textContent = 'Cannot connect to server. Is Flask running on port 5000?';
+    errEl.style.display = 'block';
+    btn.textContent = 'Create My Account'; btn.disabled = false;
+  }
+}
+
+function buildFaqMenu(d) {
+  const cats = (d.categories || []).map(cat => {
+    const topics = (cat.topics || []).map(tp =>
+      `<span class="list-pill" style="cursor:pointer" onclick="sendQuick('${tp.toLowerCase()}')">${tp}</span>`
+    ).join('');
+    return `<div class="help-cat"><div class="help-cat-title">${cat.icon} ${cat.title}</div><div class="list-pills" style="margin-top:5px">${topics}</div></div>`;
+  }).join('');
+  return `<div class="help-grid" style="margin-top:10px">${cats}</div>`;
+}
+
+</script>
+</body>
+</html>

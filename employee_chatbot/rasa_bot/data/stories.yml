@@ -1,0 +1,81 @@
+version: "3.1"
+
+stories:
+- story: greet and help
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: help
+    - action: action_handle_chat
+
+- story: leave management flow
+  steps:
+    - intent: leave_balance
+    - action: action_handle_chat
+    - intent: apply_leave
+    - action: action_handle_chat
+
+- story: IT ticket flow
+  steps:
+    - intent: raise_ticket
+    - action: action_handle_chat
+    - intent: ticket_status
+    - action: action_handle_chat
+
+- story: general inquiry
+  steps:
+    - intent: faq
+    - action: action_handle_chat
+
+- story: announcements
+  steps:
+    - intent: announcements
+    - action: action_handle_chat
+
+- story: onboarding flow
+  steps:
+    - intent: onboarding
+    - action: action_handle_chat
+    - intent: quiz
+    - action: action_handle_chat
+
+- story: farewell
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: meeting schedule
+  steps:
+    - intent: meeting_schedule
+    - action: action_handle_chat
+
+- story: project status
+  steps:
+    - intent: project_status
+    - action: action_handle_chat
+
+- story: attendance flow
+  steps:
+    - intent: attendance_status
+    - action: action_handle_chat
+
+- story: meeting then project
+  steps:
+    - intent: meeting_schedule
+    - action: action_handle_chat
+    - intent: project_status
+    - action: action_handle_chat
+
+- story: attendance then check in
+  steps:
+    - intent: attendance_status
+    - action: action_handle_chat
+    - intent: greet
+    - action: utter_greet
+
+- story: create then view meetings
+  steps:
+    - intent: create_meeting
+    - action: action_handle_chat
+    - intent: meeting_schedule
+    - action: action_handle_chat

@@ -1,0 +1,82 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - thanks
+  - leave_balance
+  - apply_leave
+  - leave_history
+  - raise_ticket
+  - ticket_status
+  - faq
+  - announcements
+  - onboarding
+  - feedback
+  - quiz
+  - morning_briefing
+  - mood_check
+  - xp_points
+  - help
+  - chitchat
+  - out_of_scope
+
+entities:
+  - leave_type
+  - date
+  - ticket_id
+  - department
+  - policy_topic
+
+slots:
+  leave_type:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: leave_type
+  leave_start_date:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: date
+  ticket_id:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: ticket_id
+
+responses:
+  utter_greet:
+    - text: "Hello! I'm HCLTech Assist 👋. How can I help you today?"
+
+  utter_goodbye:
+    - text: "Goodbye! Have a great day! 🌟"
+
+  utter_thanks:
+    - text: "You're welcome! Let me know if you need anything else. 😊"
+
+  utter_help:
+    - text: "I can help with leave management, IT tickets, HR policies, announcements, and more! Type 'help' to see all options."
+
+  utter_out_of_scope:
+    - text: "I'm not sure I understand. Could you rephrase? Type 'help' to see what I can do."
+
+  utter_default:
+    - text: "I didn't catch that. Try asking about leave, IT tickets, HR policies, or type 'help'."
+
+actions:
+  - action_handle_chat
+  - utter_greet
+  - utter_goodbye
+  - utter_thanks
+  - utter_help
+  - utter_out_of_scope
+  - utter_default
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+
+  - meeting_schedule
+  - project_status
+  - attendance_status

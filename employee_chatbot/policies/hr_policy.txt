@@ -1,0 +1,101 @@
+HCLTech Employee Handbook & HR Policy Guide — 2025 Edition
+=============================================================
+
+1. LEAVE POLICY
+---------------
+Employees are entitled to the following leaves per calendar year:
+- Earned Leave (EL): 15 days per year, accrued at 1.25 days per month
+- Casual Leave (CL): 12 days per year. Maximum 3 CL at a stretch
+- Sick Leave (SL): 10 days per year. Medical certificate required for >3 consecutive days
+- Compensatory Off (CO): Accrued against overtime work on weekends/holidays
+- Maternity Leave: 26 weeks as per Maternity Benefit Act
+- Paternity Leave: 5 days
+
+Leave can be applied through the HR portal or via the HCLTech Assist chatbot.
+Notice required: Planned leaves should be applied at least 48 hours in advance.
+
+2. WORKING HOURS & WFH POLICY
+------------------------------
+Standard working hours: 9 hours per day including 1-hour break, Monday to Friday
+Core hours: 10:00 AM to 5:00 PM IST (employees must be reachable during core hours)
+
+Work From Home (WFH):
+- HCLTech follows a hybrid model. WFH eligibility is determined by project requirements.
+- Maximum WFH allowed: 3 days per week (varies by role and client mandate)
+- WFH requires prior approval from reporting manager
+- Employees must be available on Microsoft Teams and respond within 30 minutes during core hours
+
+3. NOTICE PERIOD
+-----------------
+- Band A (0–3 years): 30 days notice period
+- Band B (3–7 years): 45 days notice period
+- Band C (7+ years / Senior roles): 60 days notice period
+- Notice period can be served or bought out (notice pay buyout)
+
+4. PROBATION PERIOD
+--------------------
+All new joiners undergo a probation period of 6 months from the date of joining.
+During probation:
+- Performance is monitored monthly
+- No earned leave accrual (CL available)
+- Confirmation is subject to satisfactory performance
+
+5. CODE OF CONDUCT
+-------------------
+Employees must adhere to:
+- Professionalism and respect in all workplace interactions
+- No sharing of confidential client or company data externally
+- No harassment, discrimination, or bullying of any kind
+- Responsible use of company IT assets and internet
+- Mandatory completion of annual InfoSec and compliance training
+
+Violations may result in disciplinary action up to and including termination.
+
+6. HEALTH INSURANCE
+--------------------
+All employees are covered under HCLTech Group Health Insurance:
+- Sum Insured: ₹5 Lakhs per employee + spouse + 2 children
+- Pre-existing conditions covered from Day 1
+- Maternity: Covered up to ₹75,000
+- Dental & Vision: Available as add-on at subsidized rate
+- Claims process: Via the InsureMyHealth portal or HCL HR helpdesk
+
+7. SALARY & PAYROLL
+--------------------
+- Salary is credited on the last working day of each month
+- Payslips available on the HCL HR Self-Service portal by the 5th of each month
+- TDS deducted as per applicable income tax slabs
+- Form 16 issued annually by June 15th
+
+8. PERFORMANCE REVIEW
+----------------------
+- Annual review cycle: January (for appraisal effective April)
+- Self-appraisal must be completed by January 20th
+- Manager assessment: January 21st – February 15th
+- Ratings: Outstanding / Exceeds Expectations / Meets Expectations / Needs Improvement
+- Increment range: 0%–25% based on rating and band
+
+9. IT SECURITY POLICY
+----------------------
+- Employees must not install unauthorized software on company devices
+- VPN must be used when accessing internal systems from outside office
+- Passwords must be changed every 90 days; minimum 12 characters with complexity
+- Any suspected phishing or security breach must be reported to security@hcltech.com immediately
+- USB drives and personal storage are prohibited on company laptops
+
+10. HOLIDAY CALENDAR 2025
+--------------------------
+Public Holidays (13 total):
+1. Jan 14 – Makar Sankranti
+2. Jan 26 – Republic Day
+3. Mar 14 – Holi
+4. Mar 31 – Id-ul-Fitr
+5. Apr 14 – Dr. Ambedkar Jayanti
+6. Apr 18 – Good Friday
+7. Aug 15 – Independence Day
+8. Aug 27 – Janmashtami
+9. Oct 2  – Gandhi Jayanti
+10. Oct 20 – Dussehra
+11. Oct 23 – Diwali
+12. Nov 5  – Diwali (Bhai Dooj)
+13. Dec 25 – Christmas
